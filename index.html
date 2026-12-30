@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Juris — Legal clarity, built for business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Juris home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v23M8 9h16M9 9l-5 9h10L9 9Zm14 0-5 9h10l-5-9ZM10 27h12"/></svg></span>
+        <span class="brand-name">juris<span>.</span><small>LEGAL INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="review"><span class="nav-icon">▤</span> Contract review <span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="chat"><span class="nav-icon">◌</span> Compliance chat</button>
+        <button class="nav-item" data-view="generator"><span class="nav-icon">✳</span> Document studio</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">◈</span><div><b>Your documents stay yours</b><p>Files are read in your browser. With Gemini enabled, text is sent to your local server and then Google's AI service.</p></div></div>
+        <button class="profile-button" id="settings-open"><span class="avatar">JD</span><span class="profile-copy"><b>Workspace settings</b><small>AI & jurisdiction</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><b id="crumb-current">Contract review</b></div>
+        <div class="topbar-right"><span class="secure-label"><i></i> Private workspace</span><button class="icon-button" id="top-settings" aria-label="Open settings">⚙</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-view active" id="view-review">
+          <div class="page-heading">
+            <div><div class="eyebrow">LEGAL DOCUMENT INTELLIGENCE</div><h1>Make the fine print<br><em>make sense.</em></h1><p>Understand what's at stake before you sign. Start with a document or try a sample review.</p></div>
+            <div class="jurisdiction-pill"><span class="globe">◎</span><div><small>JURISDICTION</small><b id="jurisdiction-display">United States</b></div><button id="change-jurisdiction" aria-label="Change jurisdiction">⌄</button></div>
+          </div>
+
+          <div class="review-grid">
+            <section class="panel upload-panel">
+              <div class="panel-head"><div><span class="step-number">01</span><h2>Bring in a document</h2></div><span class="optional-label">PDF · TXT · IMAGE</span></div>
+              <label class="dropzone" id="dropzone" for="file-input">
+                <span class="upload-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 19v7h20v-7"/></svg></span>
+                <b>Drop your contract here</b><span>or <u>browse files</u> from your device</span>
+                <small>PDF, TXT, PNG, JPG or WEBP · up to 15 MB</small>
+              </label>
+              <input id="file-input" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,image/png,image/jpeg,image/webp" hidden>
+              <div class="or-divider"><span></span> OR PASTE TEXT <span></span></div>
+              <textarea id="contract-text" rows="6" placeholder="Paste contract text here…"></textarea>
+              <div class="upload-actions"><span id="file-status" class="file-status">No document selected</span><button class="button button-primary" id="analyze-button">Analyze document <span>→</span></button></div>
+              <div class="demo-line"><span>New to Juris?</span><button id="sample-button">Explore a sample review <span>↗</span></button></div>
+            </section>
+
+            <aside class="panel why-panel">
+              <div class="panel-head"><div><span class="step-number">02</span><h2>Get the full picture</h2></div></div>
+              <p class="why-intro">A clear, practical read on the terms that matter most to you.</p>
+              <div class="benefit-list">
+                <div class="benefit"><span class="benefit-icon purple">⌕</span><div><b>Plain-language summary</b><small>What you're agreeing to, without the legalese.</small></div></div>
+                <div class="benefit"><span class="benefit-icon coral">⚑</span><div><b>Risk signals</b><small>Unusual, one-sided, or potentially costly terms.</small></div></div>
+                <div class="benefit"><span class="benefit-icon green">✓</span><div><b>Obligations & gaps</b><small>Important duties and clauses to double-check.</small></div></div>
+              </div>
+              <div class="not-advice"><span>ⓘ</span><p>Juris helps you understand documents. It is not a law firm and does not provide legal advice.</p></div>
+            </aside>
+          </div>
+          <section class="results-section hidden" id="analysis-results" aria-live="polite"></section>
+          <footer class="page-footer"><span>Juris AI may make mistakes. Verify important details with a qualified lawyer.</span><span>Built for clearer decisions <b>✳</b></span></footer>
+        </section>
+
+        <section class="page-view" id="view-chat">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">ASK WITH CONTEXT</div><h1>Compliance, <em>made clearer.</em></h1><p>Explore practical compliance concepts and questions for your business.</p></div><div class="jurisdiction-pill"><span class="globe">◎</span><div><small>JURISDICTION</small><b id="chat-jurisdiction">United States</b></div><button class="chat-jurisdiction-button" aria-label="Change jurisdiction">⌄</button></div></div>
+          <div class="chat-layout panel">
+            <div class="chat-topline"><div><span class="online-dot"></span><b>Juris compliance assistant</b><small>Answers are informational, not legal advice</small></div><button id="clear-chat" class="text-button">Clear conversation</button></div>
+            <div class="chat-messages" id="chat-messages"><div class="message assistant-message"><span class="assistant-avatar">J</span><div class="message-body"><b>Hi, I'm Juris.</b><p>Ask a compliance question, or choose a topic to get started. Tell me your industry and location for more relevant context.</p></div></div></div>
+            <div class="suggested-prompts"><button>What should a privacy policy cover?</button><button>Explain independent contractor risks</button><button>How do I prepare for a compliance audit?</button></div>
+            <form class="chat-composer" id="chat-form"><textarea id="chat-input" rows="1" placeholder="Ask a compliance question…" aria-label="Ask a compliance question"></textarea><button type="submit" aria-label="Send message">↑</button></form>
+            <div class="chat-disclaimer">For general education only. Laws change; confirm requirements with a qualified professional.</div>
+          </div>
+          <footer class="page-footer"><span>Juris AI may make mistakes. Verify important details with a qualified lawyer.</span><span>Built for clearer decisions <b>✳</b></span></footer>
+        </section>
+
+        <section class="page-view" id="view-generator">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">DOCUMENT STUDIO</div><h1>A useful first draft.<br><em>On your terms.</em></h1><p>Create a starting point for common business documents, tailored to your details.</p></div><div class="generator-note"><span>✳</span> A draft is a starting point, not legal advice.</div></div>
+          <div class="generator-layout">
+            <section class="panel generator-form"><div class="panel-head"><div><span class="step-number">01</span><h2>Tell us what you need</h2></div></div>
+              <label class="field-label" for="doc-type">DOCUMENT TYPE</label><select id="doc-type"><option value="Non-disclosure agreement (NDA)">Non-disclosure agreement (NDA)</option><option value="Memorandum of understanding (MOU)">Memorandum of understanding (MOU)</option><option value="Independent contractor agreement">Independent contractor agreement</option><option value="Partnership agreement">Partnership agreement</option><option value="Privacy policy">Privacy policy</option></select>
+              <div class="field-row"><div><label class="field-label" for="party-one">YOUR NAME / BUSINESS</label><input id="party-one" placeholder="e.g. Acme Studio LLC"></div><div><label class="field-label" for="party-two">OTHER PARTY</label><input id="party-two" placeholder="e.g. Jordan Lee"></div></div>
+              <label class="field-label" for="doc-purpose">PURPOSE & KEY TERMS</label><textarea id="doc-purpose" rows="4" placeholder="Describe the arrangement, key dates, payment terms, and anything else to include…"></textarea>
+              <button class="button button-primary full-button" id="generate-button">Draft document <span>→</span></button>
+            </section>
+            <section class="panel draft-panel"><div class="draft-header"><div><span class="step-number">02</span><h2>Your draft</h2></div><button class="button button-quiet" id="copy-draft" disabled>Copy text</button></div><div class="draft-placeholder" id="draft-placeholder"><span class="draft-icon">✳</span><b>Your first draft will appear here</b><p>Complete the details on the left to get started.</p></div><pre id="draft-output" class="draft-output hidden"></pre><div class="draft-footnote hidden" id="draft-footnote">Review with a qualified lawyer before using or signing. This template may not satisfy the laws of your jurisdiction.</div></section>
+          </div>
+          <footer class="page-footer"><span>Juris AI may make mistakes. Verify important details with a qualified lawyer.</span><span>Built for clearer decisions <b>✳</b></span></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close settings">×</button></form><div class="eyebrow">PERSONALIZE JURIS</div><h2>Workspace settings</h2><p class="dialog-description">Set the legal context for your questions. To enable AI features, configure your Gemini API key in the local server's .env file.</p><label class="field-label" for="jurisdiction-select">DEFAULT JURISDICTION</label><select id="jurisdiction-select"><option>United States</option><option>United Arab Emirates</option><option>United Kingdom</option><option>European Union</option><option>Canada</option><option>Australia</option><option>Other / not specified</option></select><p class="key-help">The key is kept on the server and is never sent to the browser. With Gemini enabled, questions and extracted document text are sent to Google's Gemini API for processing.</p><div class="dialog-actions"><span></span><button class="button button-primary" id="save-settings" type="button">Save settings <span>→</span></button></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
